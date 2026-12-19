@@ -49,9 +49,12 @@ header h1{font-size:34px;letter-spacing:.5px;color:var(--red);flex:1;white-space
 </header>
 
 <style>
-#stage{position:relative;padding:8px 10px 4px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:start}
+#stage{position:relative;padding:8px 10px 4px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:start}
 #pat{display:flex;flex-direction:column;align-items:center;gap:4px}
-#pface{width:104px;height:118px;transition:transform .3s,filter .3s}
+#pface{width:118px;height:131px;transition:transform .3s,filter .3s}
+#pface img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;transition:transform .3s,filter .3s}
+#pface[data-m=h] img{transform:translateY(-5px) rotate(-3deg);filter:brightness(1.06) saturate(1.15)}
+#pface[data-m=a] img{filter:sepia(.4) hue-rotate(-25deg) saturate(1.8) brightness(.92);animation:wob .45s}
 #pface.in{animation:in .45s ease-out}
 @keyframes in{from{transform:translateX(-40px);opacity:0}}
 #pface.hit{animation:wob .5s}
@@ -297,7 +300,8 @@ const EV=[
 {c:'alcalde',r:32,gl:['Agora quero barba. Os veciños din que parezo un ovo.','Maxestuoso. Ou iso di o meu espello.'],es:['Ahora quiero barba. Los vecinos dicen que parezco un huevo.','Majestuoso. O eso dice mi espejo.'],ca:['Ara vull barba. Els veïns diuen que semblo un ou.','Majestuós. O això diu el meu mirall.'],eu:['Orain bizarra nahi dut. Auzokideek arrautza dirudidala diote.','Dotorea. Edo hori dio nire ispiluak.']},
 {c:'pantasma',r:21,gl:['Hai OUTRA pantasma no meu faiado. Bótaa, por favor.','Silencio de novo. Que gusto estar morto así.'],es:['Hay OTRO fantasma en mi desván. Échalo, por favor.','Silencio de nuevo. Qué gusto estar muerto así.'],ca:['Hi ha UN ALTRE fantasma a les meves golfes. Fes-lo fora, si us plau.','Silenci de nou. Quin gust estar mort així.'],eu:['BESTE mamu bat dago nire ganbaran. Bota ezazu, mesedez.','Isiltasuna berriro. Zein gozoa horrela hilda egotea.']},
 {c:'grimalda',r:24,gl:['Necesito desaparecer da reunión de bruxas. Nin unha palabra á gata.','…Grazas. Isto non pasou.'],es:['Necesito desaparecer de la reunión de brujas. Ni una palabra a la gata.','…Gracias. Esto no ha pasado.'],ca:['Necessito desaparèixer de la reunió de bruixes. Ni una paraula a la gata.','…Gràcies. Això no ha passat.'],eu:['Sorginen bileratik desagertu behar dut. Ez esan ezer katuari.','…Eskerrik asko. Hau ez da gertatu.']},
-{c:'principe',r:28,gl:['Xa son humano, pero a princesa non me mira desde o do sapo.','Mirou! Ben, mirou a túa poción… pero algo é.'],es:['Ya soy humano, pero la princesa no me mira desde lo del sapo.','¡Miró! Bueno, miró tu poción… pero algo es.'],ca:['Ja soc humà, però la princesa no em mira des del que va passar amb el gripau.','Ha mirat! Bé, ha mirat la teva poció… però alguna cosa és.'],eu:['Gizakia naiz jada, baina printzesak ez dit begiratzen apoarena gertatu zenetik.','Begiratu du! Tira, zure edabeari begiratu dio… baina zerbait da.']}];
+{c:'principe',r:28,gl:['Xa son humano, pero a princesa non me mira desde o do sapo.','Mirou! Ben, mirou a túa poción… pero algo é.'],es:['Ya soy humano, pero la princesa no me mira desde lo del sapo.','¡Miró! Bueno, miró tu poción… pero algo es.'],ca:['Ja soc humà, però la princesa no em mira des del que va passar amb el gripau.','Ha mirat! Bé, ha mirat la teva poció… però alguna cosa és.'],eu:['Gizakia naiz jada, baina printzesak ez dit begiratzen apoarena gertatu zenetik.','Begiratu du! Tira, zure edabeari begiratu dio… baina zerbait da.']},
+{c:'enterrador',r:43,gl:['Son o enterrador. Cavo tumbas todo o día… se fose toupa acabaría antes.','Por fin! Esta noite cavo ata a China.'],es:['Soy el enterrador. Cavo tumbas todo el día… si fuera topo acabaría antes.','¡Por fin! Esta noche cavo hasta China.'],ca:['Soc l\'enterramorts. Cavo tombes tot el dia… si fos un talp acabaria abans.','Per fi! Aquesta nit cavo fins a la Xina.'],eu:['Hilobizaina naiz. Egun osoan hilobiak zulatzen… satorra banintz lehenago amaituko nuke.','Azkenean! Gaur gauean Txinaraino zulatuko dut.']}];
 
 const FAIL=[['fx-spin','Sáelle fume polas orellas!','¡Le sale humo por las orejas!','Li surt fum per les orelles!','Kea ateratzen zaio belarrietatik!'],
 ['fx-blue','Quedou azul e conxelado un intre','Se quedó azul y congelado un momento','S\'ha quedat blau i congelat un moment','Une batez urdin eta izoztuta geratu da'],
@@ -368,7 +372,9 @@ function renderSlots(){
 }
 function mixAll(cs){let r=0,g=0,b=0;cs.forEach(c=>{r+=parseInt(c.slice(1,3),16);g+=parseInt(c.slice(3,5),16);b+=parseInt(c.slice(5,7),16)});const n=cs.length,h=v=>Math.round(v/n).toString(16).padStart(2,'0');return '#'+h(r)+h(g)+h(b)}
 function mixc(cs){let r=0,g=0,b=0;cs.forEach(c=>{r+=parseInt(c.slice(1,3),16);g+=parseInt(c.slice(3,5),16);b+=parseInt(c.slice(5,7),16)});const n=cs.length;return `rgb(${r/n|0},${g/n|0},${b/n|0})`}
-function setFace(mood){const p=cur();if(p)$('pface').innerHTML=bust(p.c,mood)}
+const VILL=['coella','burro','can','raposo','oca','oso'];
+const portrait=c=>`<img src="clientes/${c.t==='v'?VILL[Math.abs(c.s|0)%VILL.length]:c.t}.webp" alt="" draggable="false">`;
+function setFace(mood){const p=cur();if(!p)return;const f=$('pface');f.innerHTML=portrait(p.c);f.dataset.m=mood}
 function renderPatient(){
   const p=cur();if(!p){$('say').innerHTML='';$('clue').textContent='';$('known').innerHTML='';return}
   const r=REC[p.r];
@@ -424,8 +430,7 @@ function brew(g){
 }
 function fxFace(cls){
   const f=$('pface'),p=cur();
-  if(cls==='fx-frog')f.innerHTML=bust({t:'sapo'},'a');else f.classList.add(cls);
-  setFace('a');if(cls==='fx-frog')f.innerHTML=bust({t:'sapo'},'a');
+  setFace('a');if(cls==='fx-frog')f.innerHTML=portrait({t:'sapo'});else f.classList.add(cls);
   setTimeout(()=>{f.className='';if(cur()===p&&!busy)setFace('n')},1400);
 }
 function checkPiece(){
@@ -568,6 +573,7 @@ $('ov').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)
 // ---------- arranque ----------
 document.body.insertAdjacentHTML('afterbegin',DEFS);
 {const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=170+Math.random()*85;d.data[i]=v;d.data[i+1]=v*.93;d.data[i+2]=v*.82;d.data[i+3]=255}x.putImageData(d,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`)}
+VILL.concat(['alcalde','grimalda','sapo','principe','pantasma','enterrador']).forEach(n=>{const i=new Image();i.src=`clientes/${n}.webp`});
 $('cald').innerHTML=cauldronSVG();$('cat').innerHTML='<img src="morgana-cara.jpg" alt="">';document.querySelectorAll('.vine').forEach((v,i)=>v.innerHTML=vineStrip(i+3));$('bgrim').innerHTML=bookSVG();$('icmoon').innerHTML=moonSVG();$('iccoin').innerHTML=coinSVG();
 function start(d){
   S=fresh();
