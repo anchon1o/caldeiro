@@ -5,11 +5,11 @@
 // vermello e azul de iluminador, ouro vello. Luz frontal, sen sombras.
 // ============================================================
 const ESTILO = {
-  nome: "marxinalia medieval",
+  nome: "marxinalia medieval (ref.: morgana.jpg, feita con ChatGPT)",
   paleta: {
-    papel: "#efe2c2", papel2: "#e3d0a4", tinta: "#2a1d14", tinta2: "#5a4632",
-    vermello: "#a8322d", azul: "#2e4b8f", verde: "#5d7a3a", verde2: "#8aa255",
-    ouro: "#c79a3b", ocre: "#b8864b", rosa: "#d98f86", carne: "#ecc3a4",
+    papel: "#efe3c8", papel2: "#e2cfa2", tinta: "#1e1814", tinta2: "#5a4632",
+    vermello: "#d9582f", azul: "#2f55a4", verde: "#5d7a3a", verde2: "#9db24e",
+    ouro: "#e0a63a", ocre: "#b8864b", rosa: "#d98f86", carne: "#ecc3a4",
     branco: "#f6efdd", gris: "#8a8070", morado: "#6b4a7a", ceo: "#7d9cc4"
   },
   contorno: { cor: "tinta", groso: 2.2, tremor: "feTurbulence + feDisplacementMap escala 2" },
@@ -24,7 +24,7 @@ const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <filter id="tr2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg>`;
 
-const g = (inner, w = 2.2) => `<g filter="url(#tr)" stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
+const g = (inner, w = 2.7) => `<g filter="url(#tr)" stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${inner}</g>`;
 const ico = inner => `<svg viewBox="0 0 48 48" aria-hidden="true">${g(inner)}</svg>`;
 
 const ICONS = {
@@ -109,6 +109,39 @@ ollo: `<path d="M5 24 C12 13 36 13 43 24 C36 35 12 35 5 24Z" fill="${P.branco}"/
 <path d="M24 17 C26 21 26 27 24 31 C22 27 22 21 24 17Z" fill="${K}"/>
 <circle cx="21" cy="21" r="1.6" fill="${P.branco}" stroke="none"/>`
 };
+Object.assign(ICONS,{
+oso:`<path d="M12 34 L34 12" fill="none" stroke-width="7"/><path d="M12 34 L34 12" fill="none" stroke="${P.branco}" stroke-width="3.6"/>
+<circle cx="10" cy="31" r="5" fill="${P.branco}"/><circle cx="15" cy="37" r="5" fill="${P.branco}"/><circle cx="31" cy="10" r="5" fill="${P.branco}"/><circle cx="37" cy="15" r="5" fill="${P.branco}"/>
+<path d="M18 30 L30 18" fill="none" stroke="${P.branco}" stroke-width="3.4"/><path d="M20 30 l2 -2 M26 24 l2 -2" fill="none" stroke-width="1"/>`,
+morcego:`<path d="M24 22 C18 14 10 12 4 16 C8 18 9 22 8 26 C12 24 15 26 16 30 C18 26 21 25 24 26 C27 25 30 26 32 30 C33 26 36 24 40 26 C39 22 40 18 44 16 C38 12 30 14 24 22Z" fill="#3a3340"/>
+<path d="M12 18 L14 26 M20 18 L20 26 M36 18 L34 26 M28 18 L28 26" fill="none" stroke="#6b6274" stroke-width="1.2"/>
+<ellipse cx="24" cy="24" rx="4" ry="6" fill="#2b2433"/><path d="M21 18 l1 -4 2 3 2 -3 1 4" fill="#2b2433" stroke-width="1.4"/>`,
+terra:`<path d="M8 40 C8 30 14 24 24 24 S40 30 40 40Z" fill="#5a4030"/>
+<path d="M14 34 l3 -2 M22 30 l2 1 M30 34 l3 -1 M18 38 l2 -1 M27 38 l3 0" fill="none" stroke="#8a6a4a" stroke-width="1.6"/>
+<path d="M20 26 V8 M14 14 H26" fill="none" stroke-width="5"/><path d="M20 26 V8 M14 14 H26" fill="none" stroke="#a8a29a" stroke-width="2.4"/>
+<path d="M32 26 C32 22 36 20 38 22" fill="none" stroke="${P.verde}" stroke-width="2"/>`,
+dente:`<path d="M14 8 C22 6 34 8 36 14 C34 24 28 34 22 44 C20 36 16 24 12 14 C12 11 13 9 14 8Z" fill="${P.branco}"/>
+<path d="M17 14 C20 22 21 30 22 38" fill="none" stroke="#b3a68e" stroke-width="1.6"/><path d="M14 8 C22 6 34 8 36 14 C28 12 20 12 14 14Z" fill="#d8cdb8" stroke-width="1.4"/>`,
+mandragora:`<path d="M24 22 C16 22 14 30 16 36 C17 40 14 44 11 46 M24 22 C32 22 34 30 32 36 C31 40 34 44 37 46 M20 36 C20 42 22 46 24 46 C26 46 28 42 28 36" fill="#c8a07a"/>
+<path d="M17 24 C14 28 15 36 20 38 C24 40 30 38 32 32 C33 26 30 22 24 22 C21 22 18 22 17 24Z" fill="#c8a07a"/>
+<circle cx="21" cy="29" r="1.4" fill="${K}" stroke="none"/><circle cx="27" cy="29" r="1.4" fill="${K}" stroke="none"/><ellipse cx="24" cy="34" rx="2.4" ry="3" fill="${K}" stroke="none"/>
+<path d="M24 22 C20 14 14 10 8 10 C12 14 16 18 22 22 M24 22 C24 14 26 6 30 2 C30 10 28 16 25 22 M25 22 C30 16 36 14 42 14 C38 18 32 20 26 22" fill="${P.verde}" stroke-width="1.8"/>`
+});
+const SHOP_ICONS={
+reloxo:`<path d="M12 6 H36 M12 42 H36" fill="none" stroke-width="4"/><path d="M15 8 C15 18 22 20 22 24 C22 28 15 30 15 40 H33 C33 30 26 28 26 24 C26 20 33 18 33 8Z" fill="#dcf0f4"/><path d="M18 38 C20 32 28 32 30 38Z M20 14 H28 C27 18 25 20 24 21 C23 20 21 18 20 14Z" fill="${P.ouro}" stroke="none"/>`,
+cesto:`<path d="M10 20 C10 4 38 4 38 20" fill="none" stroke-width="4"/><path d="M10 20 C10 4 38 4 38 20" fill="none" stroke="${P.ocre}" stroke-width="2"/><path d="M6 20 H42 L37 42 H11Z" fill="${P.ocre}"/><path d="M8 28 H40 M10 35 H38 M17 20 L18 42 M24 20 V42 M31 20 L30 42" fill="none" stroke-width="1.4"/>`,
+campa:`<path d="M24 6 C14 6 12 16 12 24 C12 32 8 34 6 38 H42 C40 34 36 32 36 24 C36 16 34 6 24 6Z" fill="${P.ouro}"/><circle cx="24" cy="42" r="4" fill="${P.ouro}"/><path d="M24 6 V2" fill="none" stroke-width="3"/><path d="M17 14 C16 18 16 24 16 30" fill="none" stroke="#f7d77a" stroke-width="2"/>`,
+lente:`<circle cx="20" cy="20" r="13" fill="#dcf0f4" stroke-width="3.5"/><path d="M29 29 L42 42" fill="none" stroke-width="7"/><path d="M29 29 L42 42" fill="none" stroke="${P.ocre}" stroke-width="3.5"/><path d="M13 16 C14 12 17 10 21 10" fill="none" stroke="#fff" stroke-width="2.4"/>`,
+espantallo:`<path d="M24 14 V46 M8 22 H40" fill="none" stroke-width="5"/><path d="M24 14 V46 M8 22 H40" fill="none" stroke="${P.ocre}" stroke-width="2.4"/><circle cx="24" cy="12" r="7" fill="#e2c06a"/><path d="M14 6 H34 L30 2 H18Z" fill="#7a5230"/><path d="M14 20 H34 L32 34 H16Z" fill="${P.vermello}"/><circle cx="21" cy="12" r="1.2" fill="${K}" stroke="none"/><circle cx="27" cy="12" r="1.2" fill="${K}" stroke="none"/>`
+};
+function vineStrip(seed=1){
+  const R=rng(seed),lv=[],cols=[P.vermello,P.azul,P.ouro,'#efe3c8'];
+  for(let i=0;i<9;i++){const x=30+i*43+R()*10,y=i%2?12:28,c=cols[Math.floor(R()*4)],r=(i%2?160:-20)+R()*30;
+    lv.push(i%3===1?`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 C-2 -5 -10 -6 -10 -13 C-10 -18 -3 -20 0 -15 C3 -20 10 -18 10 -13 C10 -6 2 -5 0 0Z" fill="${c}" stroke="${K}" stroke-width="1.6"/>`
+      :`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 L-3 -8 L-10 -10 L-5 -13 L-8 -20 L-2 -16 L0 -24 L2 -16 L8 -20 L5 -13 L10 -10 L3 -8Z" fill="${c}" stroke="${K}" stroke-width="1.5"/>`);}
+  const d='M0 20 C40 8 70 32 110 20 C150 8 180 32 220 20 C260 8 290 32 330 20 C360 12 385 24 400 20';
+  return `<svg viewBox="0 0 400 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g filter="url(#tr)" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" fill="none" stroke="${K}" stroke-width="5"/><path d="${d}" fill="none" stroke="#efe3c8" stroke-width="2"/>${lv.join('')}${[96,262].map(x=>`<rect x="${x-4}" y="16" width="8" height="8" transform="rotate(45 ${x} 20)" fill="${P.vermello}" stroke="${K}" stroke-width="1.4"/>`).join('')}</g></svg>`;
+}
 const GEST = {
   ferver: `<path d="M10 22 H38 C38 32 32 38 24 38 S10 32 10 22Z" fill="${K}"/>
 <ellipse cx="24" cy="22" rx="14" ry="3" fill="${P.verde2}"/>
@@ -125,11 +158,11 @@ const GEST = {
 
 // ---------- persoaxes: animais de marxinalia, de perfil mirando á dereita ----------
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const ROBES=[P.vermello,P.azul,P.verde,P.ocre,P.morado,'#7a6a58','#3f6a6a'];
+const ROBES=[P.vermello,P.azul,P.vermello,P.azul,P.ouro,P.verde,'#8a3a2a'];
 function eyeP(x,y,m,iris){
   if(m==='h')return `<path d="M${x-6} ${y+1} Q${x} ${y-5} ${x+6} ${y+1}" fill="none" stroke-width="2.2"/>`;
   const brow=m==='a'?`<path d="M${x-7} ${y-9} L${x+6} ${y-4}" fill="none" stroke-width="2.6"/>`:'';
-  return `${brow}<path d="M${x-6} ${y} Q${x} ${y-5.5} ${x+6} ${y} Q${x} ${y+4.5} ${x-6} ${y}Z" fill="${iris?iris:P.branco}" stroke-width="1.6"/><circle cx="${x+2}" cy="${y}" r="2.3" fill="${K}" stroke="none"/><circle cx="${x+1}" cy="${y-1.2}" r=".8" fill="${P.branco}" stroke="none"/>`;
+  return `${brow}<path d="M${x-7} ${y} Q${x} ${y-6} ${x+7} ${y-1} Q${x} ${y+5} ${x-7} ${y}Z" fill="${iris?iris:P.branco}" stroke-width="1.8"/><circle cx="${x+3}" cy="${y-.5}" r="2.8" fill="${K}" stroke="none"/><path d="M${x-8} ${y-1} Q${x} ${y-8} ${x+8} ${y-2}" fill="none" stroke-width="3"/>`;
 }
 const SP={
 coello:{f:['#e6d3b0','#b9a58a','#a8a29a'],ey:[70,62],hat:null,
@@ -263,15 +296,17 @@ ${e}
 <path d="M38 104 v-10 M64 104 v-10" fill="none" stroke="${P.gris}" stroke-width="1"/>`)}</svg>`;
 }
 function cauldronSVG(){
-  return `<svg viewBox="0 0 140 120" aria-hidden="true" style="overflow:visible">
-<g id="bubs"><circle class="bub" cx="52" cy="34" r="4" fill="${P.branco}" stroke="${K}" stroke-width="1.2"/><circle class="bub" cx="76" cy="32" r="3" fill="${P.branco}" stroke="${K}" stroke-width="1.2"/><circle class="bub" cx="92" cy="36" r="5" fill="${P.branco}" stroke="${K}" stroke-width="1.2"/></g>
-${g(`<path d="M44 118 C40 110 46 106 48 100 C50 106 56 110 52 118Z M66 118 C62 108 68 104 70 96 C72 104 78 108 74 118Z M88 118 C84 110 90 106 92 100 C94 106 100 110 96 118Z" fill="#e8862f" stroke-width="1.6"/>
-<path d="M26 108 L20 118 M114 108 L120 118" fill="none" stroke-width="3"/>
-<path d="M10 42 C8 92 38 110 70 110 S132 92 130 42 C110 52 30 52 10 42Z" fill="#2b2433"/>
-<path d="M22 58 C24 80 36 96 54 102" fill="none" stroke="#5c5068" stroke-width="3"/>
-<ellipse id="liq" cx="70" cy="42" rx="58" ry="10" fill="${P.verde2}"/>
-<ellipse cx="70" cy="42" rx="62" ry="11" fill="none" stroke-width="5"/>
-<path d="M6 42 C2 40 2 34 8 34 M134 42 C138 40 138 34 132 34" fill="none" stroke-width="3"/>`)}
+  return `<svg viewBox="0 0 140 124" aria-hidden="true" style="overflow:visible">
+<g id="bubs"><circle class="bub" cx="58" cy="30" r="5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/><circle class="bub" cx="80" cy="28" r="3.5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/><circle class="bub" cx="94" cy="34" r="4.5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/></g>
+${g(`<path d="M36 120 L104 104 M36 104 L104 120" fill="none" stroke-width="8"/><path d="M36 120 L104 104 M36 104 L104 120" fill="none" stroke="${P.ocre}" stroke-width="4"/>
+<path d="M50 112 C44 100 52 94 54 84 C58 92 60 84 64 76 C70 88 76 92 74 80 C82 90 90 98 84 112Z" fill="#e8862f" stroke-width="2"/>
+<path d="M58 110 C56 102 62 98 63 92 C66 98 70 100 72 94 C76 100 78 106 76 110Z" fill="#f4d264" stroke="none"/>
+<path d="M28 96 L18 122 M112 96 L122 122" fill="none" stroke-width="6"/>
+<path d="M14 40 C6 40 4 52 12 56 M126 40 C134 40 136 52 128 56" fill="none" stroke="#8f8a96" stroke-width="5"/>
+<path d="M12 42 C8 88 38 106 70 106 S132 88 128 42 C108 52 32 52 12 42Z" fill="#26222b"/>
+<path d="M24 58 C26 80 38 94 56 100" fill="none" stroke="#5c5466" stroke-width="3"/>
+<ellipse id="liq" cx="70" cy="42" rx="56" ry="9" fill="${P.verde2}"/>
+<ellipse cx="70" cy="40" rx="62" ry="10" fill="none" stroke-width="6"/>`)}
 </svg>`;
 }
 // ---------- pequenas pezas de interface ----------
