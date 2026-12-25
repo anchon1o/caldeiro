@@ -297,16 +297,16 @@ ${e}
 }
 function cauldronSVG(){
   return `<svg viewBox="0 0 140 124" aria-hidden="true" style="overflow:visible">
-<g id="bubs"><circle class="bub" cx="58" cy="30" r="5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/><circle class="bub" cx="80" cy="28" r="3.5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/><circle class="bub" cx="94" cy="34" r="4.5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/></g>
-${g(`<path d="M36 120 L104 104 M36 104 L104 120" fill="none" stroke-width="8"/><path d="M36 120 L104 104 M36 104 L104 120" fill="none" stroke="${P.ocre}" stroke-width="4"/>
-<path d="M50 112 C44 100 52 94 54 84 C58 92 60 84 64 76 C70 88 76 92 74 80 C82 90 90 98 84 112Z" fill="#e8862f" stroke-width="2"/>
-<path d="M58 110 C56 102 62 98 63 92 C66 98 70 100 72 94 C76 100 78 106 76 110Z" fill="#f4d264" stroke="none"/>
-<path d="M28 96 L18 122 M112 96 L122 122" fill="none" stroke-width="6"/>
+${g(`<path d="M28 96 L18 122 M112 96 L122 122" fill="none" stroke-width="6"/>
 <path d="M14 40 C6 40 4 52 12 56 M126 40 C134 40 136 52 128 56" fill="none" stroke="#8f8a96" stroke-width="5"/>
 <path d="M12 42 C8 88 38 106 70 106 S132 88 128 42 C108 52 32 52 12 42Z" fill="#26222b"/>
 <path d="M24 58 C26 80 38 94 56 100" fill="none" stroke="#5c5466" stroke-width="3"/>
 <ellipse id="liq" cx="70" cy="42" rx="56" ry="9" fill="${P.verde2}"/>
-<ellipse cx="70" cy="40" rx="62" ry="10" fill="none" stroke-width="6"/>`)}
+<ellipse cx="70" cy="40" rx="62" ry="10" fill="none" stroke-width="6"/>
+<path d="M36 122 L104 108 M36 108 L104 122" fill="none" stroke-width="8"/><path d="M36 122 L104 108 M36 108 L104 122" fill="none" stroke="${P.ocre}" stroke-width="4"/>
+<path d="M46 116 C38 102 48 96 50 84 C55 94 58 86 63 76 C69 90 76 92 75 80 C84 92 94 100 88 116Z" fill="#e8862f" stroke-width="2"/>`)}
+<path d="M56 113 C53 104 60 99 61 92 C65 99 69 101 71 95 C76 102 79 108 77 113Z" fill="#f4d264"/>
+<g id="bubs"><circle class="bub" cx="54" cy="40" r="5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/><circle class="bub" cx="78" cy="38" r="3.5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/><circle class="bub" cx="94" cy="41" r="4.5" fill="#b5c77a" stroke="${K}" stroke-width="1.6"/></g>
 </svg>`;
 }
 // ---------- pequenas pezas de interface ----------
